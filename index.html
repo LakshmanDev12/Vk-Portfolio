@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vk-Portfolio</title>
+    <link rel="icon" type="image/png" href="profile.png">
+    <link rel="apple-touch-icon" href="profile.png">
+    <link rel="stylesheet" href="stylesheet.css">
+    <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <div class="interactive-navbar" id="interactive-navbar" style="transition: all 0.3s ease;">
+        <a href="index.html" class="brand-link-pill">
+            <div class="profile-avatar"><img src="profile.png" alt="Avatar"></div>
+            <div class="brand-info">
+                <span class="brand-name">Vk</span>
+                <span class="online-dot"></span>
+            </div>
+        </a>
+
+        <div class="hamburger-wrapper nav-toggle" id="nav-toggle"
+            onclick="document.getElementById('interactive-navbar').classList.toggle('active')">
+            <div class="interactive-hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <div class="interactive-links mobile-hidden">
+            <a href="#model-3d-section" style="transition: color 0.3s ease;">Projects</a>
+            <a href="#mein-weg-section" style="transition: color 0.3s ease;">About Me!!</a>
+            <a href="#leistung-section" style="transition: color 0.3s ease;">Builds</a>
+        </div>
+        <div class="interactive-start-btn mobile-hidden"
+            style="font-family: 'Inter', sans-serif; color: white; cursor: pointer;" onclick="location.href='#footer'">
+            Get
+            started →</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="interactive-hero">
+        <div class="noise-overlay"></div>
+        <div class="interactive-background">
+            <div class="interactive-blob b2"></div>
+            <div class="interactive-blob b3"></div>
+            <div class="interactive-blob b4"></div>
+        </div>
+        <div class="interactive-content">
+            <div class="interactive-small" style="font-family: 'Inter', sans-serif; color: white;">Hey, I'm</div>
+            <div class="interactive-big" id="interactive-text" style="color: white; font-family: 'Inter', sans-serif;">
+                Vk!</div>
+            <div class="interactive-buttons">
+                <button class="interactive-btn interactive-primary" onclick="location.href='#footer'">
+                    Get Started
+                </button>
+                <button class="interactive-btn interactive-outline" onclick="window.open('/Resume.pdf', '_blank')">
+                    Discover more
+                </button>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9l6 6 6-6" />
+            </svg>
+            Scroll
+        </div>
+    </div>
+
+    <section class="about-section" id="about-me-section">
+        <div class="content-wrapper">
+            <h2 class="about-title">Turning Ideas Into <span class="online-visible">Interactive Reality!</span></h2>
+            <div class="about-content-group">
+                <p class="about-text">
+                    I build real-time applications and innovative digital solutions using Android, AR Core, and modern
+                    web technologies.
+                </p>
+                <a href="#model-3d-section" class="project-btn">
+                    View Projects! 👀
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE SECTION -->
+    <section class="marquee-section">
+        <div class="marquee-container">
+
+
+            <div class="marquee-content">
+                <span>ABOUT ME — INSIGHTS — ABOUT ME — INSIGHTS — </span>
+                <span>ABOUT ME — INSIGHTS — ABOUT ME — INSIGHTS — </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- MY JOURNEY SECTION -->
+    <section class="mein-weg-section" id="mein-weg-section">
+        <div class="content-wrapper">
+            <div class="mein-weg-header">
+                <div class="title-row">
+                    <h2 class="mein-weg-title">My Journey as an<br>Aspiring Developer!</h2>
+                    <div class="memoji-container">
+                        <span class="memoji">🤩</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bio-container">
+                <div class="bio-content">
+                    <h3 class="bio-intro">Who I am and how it all started.</h3>
+                    <p class="quote">“I believe that good design should always be simple – but never
+                        boring.”</p>
+
+                    <p class="bio-text">
+                        I am an Information Technology student at PSG College of Technology, passionate about building
+                        real-world solutions. My journey began with curiosity and grew into a strong interest in
+                        software development, Android applications, and web technologies.
+                    </p>
+
+                    <p class="bio-text">
+                        I have completed 9+ projects and received recognition at technical events, strengthening both my
+                        technical and communication skills.
+                    </p>
+
+                    <p class="bio-text">
+                        I continuously explore new technologies and aim to create innovative solutions that make a
+                        meaningful impact.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- MARQUEE SECTION -->
+    <section class="marquee-section marquee-blue">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>CODE — BUILD — INNOVATE — REAL-TIME APPLICATIONS — AR EXPERIENCES — </span>
+                <span>CODE — BUILD — INNOVATE — REAL-TIME APPLICATIONS — AR EXPERIENCES — </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="leistung-section" id="leistung-section">
+        <div class="content-wrapper">
+            <div class="leistung-header">
+                <div class="title-row leistung-title-row">
+                    <h2 class="mein-weg-title">What I Build</h2>
+                    <div class="memoji-container thinking-memoji">
+                        <span class="memoji">🤔</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leistung-grid">
+                <div class="leistung-intro">
+                    <h3 class="leistung-intro-title">What I Specialize In</h3>
+                    <div class="leistung-intro-content">
+                        <p class="intro-emphasized">What I bring to the table:</p>
+                        <p class="intro-p">
+                            Strong fundamentals, hands-on project experience, and the ability to turn ideas into
+                            functional, real-world applications.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="service-tabs-container">
+                    <div class="service-card-tabs active">
+                        <div class="card-icon-stars">�</div>
+                        <h4 class="card-title">Web & Software Development</h4>
+                        <p class="card-description">
+                            I design and develop structured, scalable web applications with strong front-end
+                            foundations.
+                        </p>
+                        <ul class="card-list">
+                            <a href="https://github.com/LakshmanDev12/SCPU-CIICP">SPCU/CIICP</a>
+                            <a href="https://github.com/LakshmanDev12/Talantrek---2k23">Talantrek 2k24</a>
+                            <a href="https://github.com/LakshmanDev12/Faculty-Login-DB">Faculty-Login-DB</a>
+                            <a href="https://github.com/LakshmanDev12/Faculty-Files-DB">Faculty-Files-DB</a>
+                        </ul>
+                    </div>
+                    <div class="service-card-tabs">
+                        <div class="card-icon-stars">✨</div>
+                        <h4 class="card-title">Android Development</h4>
+                        <p class="card-description">
+                            I build responsive and real-time Android applications focused on performance, usability, and
+                            clean architecture.
+                        </p>
+                        <ul class="card-list">
+                            <a href="https://github.com/LakshmanDev12/Faculty-Student">Faculty-Student</a>
+                            <a href="https://github.com/LakshmanDev12/Call-Remainder-App">
+                                Call-Remainder-App
+                            </a>
+                        </ul>
+                    </div>
+                    <div class="service-card-tabs">
+                        <div class="card-icon-stars">🎨</div>
+                        <h4 class="card-title">AR Core & Emerging Technologies</h4>
+                        <p class="card-description">
+                            I develop interactive augmented reality experiences that connect digital elements with
+                            real-world environments.
+                        </p>
+                        <ul class="card-list">
+                            <a
+                                href="https://github.com/LakshmanDev12/Augumented-Horizons-of-new-Realities-in-Real-Time-Products">Products
+                                in reality</a>
+                            <a
+                                href="https://github.com/LakshmanDev12/Augumented-Horizons-of-new-Realities-in-Education-">Education
+                                in reality</a>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech DNA 3D section (inserted) -->
+    <section class="tech-dna-section" id="tech-dna">
+        <div id="tech-title">My Tech DNA</div>
+        <div id="tech-tooltip"></div>
+        <div class="tech-dna-canvas"></div>
+    </section>
+
+    <!-- Inverted marquee (default) placed above model-3d-section -->
+    <section class="marquee-section alternate">
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>PROJECTS — LIVE DEMOS — GITHUB — REAL-WORLD APPLICATIONS — </span>
+                <span>PROJECTS — LIVE DEMOS — GITHUB — REAL-WORLD APPLICATIONS — </span>
+            </div>
+        </div>
+    </section>
+
+    <section class="model-3d-section" id="model-3d-section">
+
+        <div class="cards-container">
+
+            <div class="poster-wrapper in-view" id="wrapper1">
+                <div class="card" onclick="window.location.href='Ar_In_edu.html';" style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('AR%20EDU.png');"></div>
+                    <div class="card-media">
+                        <div class="canvas-container" id="canvasContainer"></div>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">AR in Education</h3>
+                        <p class="card-subtitle">Augumented Reality</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Unity</span></div>
+                            <div class="meta-item">🧊<span>Blender</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Augumented-Horizons-of-new-Realities-in-Education-';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper in-view">
+                <div class="card media-bg logo-media" onclick="window.location.href='Spcu.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('ciicp.png');"></div>
+                    <div class="card-media" style="background-image: url('spcu.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">SCPU-CIICP</h3>
+                        <p class="card-subtitle">WebSite</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Live</span></div>
+                            <div class="meta-item">⏰ <span>Psg Polytechnic College</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/SCPU-CIICP';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper in-view">
+                <div class="card media-bg logo-media" onclick="window.location.href='Talantrekk.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('Talantrek.png');"></div>
+                    <div class="card-media" style="background-image: url('talentrek.png');"></div>
+                    <div class="card-overlay">
+                        <h3 class="card-title">Talantrek--2k23</h3>
+                        <p class="card-subtitle">WebSite</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Live</span></div>
+                            <div class="meta-item">⏰ <span>Psg Polytechnic College</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Talantrek---2k23';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper" id="wrapper4">
+                <div class="card" onclick="window.location.href='arinproducts.html';" style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('ARproducts.png');"></div>
+                    <div class="card-media">
+                        <div class="canvas-container" id="canvasContainer4"></div>
+                    </div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">AR In Products</h3>
+                        <p class="card-subtitle">Augumented Reality</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Unity</span></div>
+                            <div class="meta-item">🏣 <span>Blender</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Augumented-Horizons-of-new-Realities-in-Real-Time-Products';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper">
+                <div class="card media-bg logo-media" onclick="window.location.href='snf.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('Call%20Remainder%20Application%20.png');">
+                    </div>
+                    <div class="card-media" style="background-image: url('call.png');"></div>
+                    <div class="card-overlay">
+                        <h3 class="card-title">SNF</h3>
+                        <p class="card-subtitle">Andriod Application</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Android Studio</span></div>
+                            <div class="meta-item">📍 <span>Firebase</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Call-Remainder-App';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper">
+                <div class="card media-bg logo-media" onclick="window.location.href='faculty.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('Faculty%20Login%20%20FireBase.png');">
+                    </div>
+                    <div class="card-media" style="background-image: url('faculty.png');"></div>
+                    <div class="card-overlay">
+                        <h3 class="card-title">Faculty Application</h3>
+                        <p class="card-subtitle">Andriod Application</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Android Studio</span></div>
+                            <div class="meta-item">📍 <span>Firebase</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Faculty-Student';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper">
+                <div class="card media-bg logo-media" onclick="window.location.href='faculty_entry.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('Integrated%20Faculty%20login%20.png');">
+                    </div>
+                    <div class="card-media" style="background-image: url('Manage.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">Faculty Login</h3>
+                        <p class="card-subtitle">Website</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>postgresql</span></div>
+                            <div class="meta-item">✍️ <span>php</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Faculty-Files-DB';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper">
+                <div class="card media-bg logo-media" onclick="window.location.href='vk.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('Vk%20Portfolio.png');">
+                    </div>
+                    <div class="card-media" style="background-image: url('profile.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">Vk Portfolio</h3>
+                        <p class="card-subtitle">Website</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>HTML5 & CSS3</span></div>
+                            <div class="meta-item">✍️ <span>threejs</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/yourusername';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="poster-wrapper">
+                <div class="card media-bg logo-media" onclick="window.location.href='faculty_Login.html';"
+                    style="cursor: pointer;">
+                    <div class="card-bg-layer" style="background-image: url('FacultyLogin%20.png');">
+                    </div>
+                    <div class="card-media" style="background-image: url('Faculty_login.png');"></div>
+                    <div class="card-overlay">
+                        <div class="card-top-icons"></div>
+                        <h3 class="card-title">Faculty Login</h3>
+                        <p class="card-subtitle">Website</p>
+                        <div class="card-meta">
+                            <div class="meta-item">🏷️ <span>Xampp</span></div>
+                            <div class="meta-item">🌐 <span>My Sql</span></div>
+                        </div>
+                        <button class="card-btn"
+                            onclick="event.stopPropagation(); window.location.href='https://github.com/LakshmanDev12/Faculty-Login-DB';">
+                            Git Hub
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- FOOTER: creative portfolio footer placed below model-3d-section -->
+    <section id="footer" class="footer-section">
+        <div class="footer-card creative">
+            <!-- Hero-like interactive glows inside the card -->
+            <div class="footer-glow footer-glow-1"></div>
+            <div class="footer-glow footer-glow-2"></div>
+            <div class="footer-glow footer-glow-3"></div>
+            <div class="footer-top">
+                <div class="footer-brand-col">
+                    <div class="footer-brand">
+                        <img src="profile.png" alt="Vk" class="footer-logo">
+                        <div>
+                            <h3 class="brand-title">Vk — Portfolio</h3>
+                            <p class="tagline">Design • Build • Iterate</p>
+                        </div>
+                    </div>
+                    <p class="footer-desc">Developing real-time apps and AR experiences. PSG Tech IT student focused on
+                        turning ideas into digital reality.</p>
+                    <a href="Resume.pdf" target="_blank" class="resume-btn" aria-label="Download Resume">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Resume
+                    </a>
+                </div>
+
+                <div class="footer-grid">
+                    <div class="footer-link-col">
+                        <h4>Explore</h4>
+                        <a href="#model-3d-section">Projects</a>
+                        <a href="#mein-weg-section">About Me</a>
+                        <a href="#tech-dna">My Tech DNA</a>
+                    </div>
+                    <div class="footer-link-col">
+                        <h4>Connect</h4>
+                        <a href="mailto:vklakshmandev@gmail.com">vklakshmandev@gmail.com</a>
+                        <a href="tel:+919940699240">+91 99406 99240</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- social icons + emoji tags parallel row -->
+            <div class="footer-social-center">
+                <div class="social-row">
+                    <a class="social" href="https://github.com/LakshmanDev12" target="_blank" rel="noopener"
+                        aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path
+                                d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.74 2.68 1.24 3.33.95.1-.74.4-1.24.72-1.53-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.71 5.39-5.29 5.67.41.35.78 1.04.78 2.1 0 1.52-.01 2.75-.01 3.12 0 .3.21.66.79.55C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-12-11.5z" />
+                        </svg>
+                    </a>
+
+                    <a class="social" href="https://www.linkedin.com/in/lakshmandev-vk-bb12a127b/" target="_blank"
+                        rel="noopener" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="2" ry="2" />
+                            <path d="M7.5 10.5v7M7.5 7.5v.01M12.5 17.5v-4c0-1.1.9-2 2-2s2 .9 2 2v4" />
+                        </svg>
+                    </a>
+
+                    <a class="social" href="https://www.instagram.com/lakshmandev.vk/" target="_blank" rel="noopener"
+                        aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+
+                    <a class="social social-lc" href="https://leetcode.com/u/VKLAKSHMANDEV/" target="_blank"
+                        rel="noopener" aria-label="Leetcode">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path
+                                d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.392c.54-.54.54-1.414" />
+                        </svg>
+                    </a>
+
+                    <a class="social" href="mailto:vklakshmandev@gmail.com" aria-label="Email">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <rect x="2" y="5" width="20" height="14" rx="2" ry="2" />
+                            <path d="M3 7l9 6 9-6" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="footer-tags">
+                    <span class="footer-tag">🚀 Full-Stack Dev</span>
+                    <span class="footer-tag">🎨 UI / UX</span>
+                    <span class="footer-tag">🤖 AR &amp; ML</span>
+                    <span class="footer-tag">📱 Android</span>
+                    <span class="footer-tag">⚡ Open Source</span>
+                </div>
+
+                <div class="footer-divider"></div>
+                <div class="footer-bottom">
+                    <div class="bottom-left">© 2026 Vk. All rights reserved.</div>
+                </div>
+            </div>
+    </section>
+
+
+    <!-- THREE JS CDN (required by script.js for 3D card viewer) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="script.js"></script>
+    <div class="cursor-glow" id="cursor-glow"></div>
+</body>
+
+</html>

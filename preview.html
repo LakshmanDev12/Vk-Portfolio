@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Tech DNA</title>
+
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+            font-family: Arial;
+        }
+
+        #title {
+            position: absolute;
+            top: 40px;
+            width: 100%;
+            text-align: center;
+            font-size: 40px;
+            color: white;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        #tooltip {
+            position: absolute;
+            color: white;
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 6px;
+            border: 1px solid #00eaff;
+            font-size: 14px;
+            display: none;
+            pointer-events: none;
+        }
+    </style>
+
+    <script type="importmap">
+{
+ "imports":{
+  "three":"https://unpkg.com/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
+
+</head>
+
+<body>
+    <div id="tooltip"></div>
+
+    <script type="module">
+
+        import * as THREE from "three";
+
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(
+            70,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+        );
+
+        camera.position.z = 35;
+
+        const renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true
+        });
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        document.body.appendChild(renderer.domElement);
+
+
+
+        /* LIGHT */
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+        const light = new THREE.PointLight(0x00eaff, 2);
+        light.position.set(10, 10, 10);
+        scene.add(light);
+
+
+
+        /* TECHNOLOGIES */
+
+        const skills = [
+
+            { name: "XAMPP", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apache/apache-original.svg" },
+            { name: "PostgreSQL", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+            { name: "GitHub", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+            { name: "Git", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+            { name: "HTML5", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+            { name: "CSS3", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+            { name: "JavaScript", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+            { name: "Unity", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg" },
+            { name: "ARCore", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" },
+            { name: "Android", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" },
+            { name: "Kotlin", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg" },
+            { name: "Firebase", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
+            { name: "MySQL", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+            { name: "Blender", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blender/blender-original.svg" },
+            { name: "Android Studio", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" },
+            { name: "3ds Max", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/threejs/threejs-original.svg" },
+            { name: "Python3", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+            { name: "Kali Linux", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" },
+            { name: "Ubuntu", url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg" }
+
+        ];
+
+        const loader = new THREE.TextureLoader();
+
+        const dnaGroup = new THREE.Group();
+        scene.add(dnaGroup);
+
+        const radius = 7;
+        const heightStep = 2;
+
+        const nodes = [];
+
+
+
+        skills.forEach((skill, i) => {
+
+            const angle = i * 0.6;
+
+            const texture = loader.load(skill.url);
+
+            const material = new THREE.SpriteMaterial({ map: texture });
+
+            const sprite = new THREE.Sprite(material);
+
+            sprite.scale.set(2.2, 2.2, 2.2);
+
+            sprite.position.set(
+                Math.cos(angle) * radius,
+                (i - skills.length / 2) * heightStep,
+                Math.sin(angle) * radius
+            );
+
+            sprite.userData.name = skill.name;
+
+            dnaGroup.add(sprite);
+
+            nodes.push(sprite);
+
+        });
+
+
+
+        /* CONNECTOR TUBES */
+
+        for (let i = 0; i < nodes.length - 1; i++) {
+
+            const start = nodes[i].position;
+            const end = nodes[i + 1].position;
+
+            const curve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(start.x, start.y, start.z),
+                new THREE.Vector3(end.x, end.y, end.z)
+            ]);
+
+            const geometry = new THREE.TubeGeometry(curve, 20, 0.08, 8, false);
+
+            const material = new THREE.MeshBasicMaterial({
+                color: 0x00eaff
+            });
+
+            const tube = new THREE.Mesh(geometry, material);
+
+            dnaGroup.add(tube);
+
+        }
+
+
+
+        /* TOOLTIP */
+
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        const tooltip = document.getElementById("tooltip");
+
+        window.addEventListener("mousemove", (event) => {
+
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+
+            const intersects = raycaster.intersectObjects(nodes);
+
+            if (intersects.length > 0) {
+
+                tooltip.style.display = "block";
+                tooltip.innerHTML = intersects[0].object.userData.name;
+
+                tooltip.style.left = event.clientX + 10 + "px";
+                tooltip.style.top = event.clientY + 10 + "px";
+
+            } else {
+
+                tooltip.style.display = "none";
+
+            }
+
+        });
+
+
+
+        /* ANIMATION */
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            dnaGroup.rotation.y += 0.003;
+
+            renderer.render(scene, camera);
+
+        }
+
+        animate();
+
+
+
+        /* RESPONSIVE */
+
+        window.addEventListener("resize", () => {
+
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(window.innerWidth, window.innerHeight);
+
+        });
+
+    </script>
+
+</body>
+
+</html>

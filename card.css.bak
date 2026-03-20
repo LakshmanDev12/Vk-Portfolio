@@ -1,0 +1,393 @@
+/* Backup of previous card.css */
+/* ============================= */
+/* 3D MODEL SECTION */
+/* ============================= */
+
+.model-3d-section {
+    position: relative;
+    width: 100vw;
+    min-height: 100vh;
+    background-color: #ffffff;
+    /* match leistung-section */
+    color: #0f172a;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 150px 0;
+    z-index: 35;
+    /* between leistung & next */
+    overflow: visible;
+    /* allow vertical scrolling to reveal cards */
+}
+
+/* Soft gradient glow behind cards */
+.model-3d-section::before {
+    content: "";
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(34, 197, 94, 0.15) 0%, transparent 70%);
+    filter: blur(120px);
+    z-index: 0;
+}
+
+/* Cards container */
+.cards-container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    --card-w: 420px;
+    --card-gap: 36px;
+    gap: var(--card-gap);
+    perspective: 1500px;
+    z-index: 2;
+    /* Show exactly 3 cards centered: 3×card-width + 2×gap */
+    max-width: calc(var(--card-w) * 3 + var(--card-gap) * 2);
+    width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden; /* keep only the 3-card area visible */
+    touch-action: pan-y;
+    overflow-y: visible;
+    padding: 40px 28px 50px;
+}
+
+
+/* ============================= */
+/* CARD WRAPPER */
+/* ============================= */
+
+/* Cards are animated via JS scroll handler */
+.poster-wrapper {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    scroll-snap-align: start;
+    will-change: transform, opacity;
+
+    /* reveal animation (JS will toggle .in-view) */
+    opacity: 0;
+    transform: translateY(24px) scale(0.995);
+}
+
+/* Hover tilt — only active once card has fully animated in */
+.poster-wrapper.card-visible:hover {
+    transform: rotateY(8deg) rotateX(5deg) !important;
+    transition: transform 0.36s cubic-bezier(.22, 1, .36, 1);
+}
+
+.poster-wrapper.in-view:hover .poster {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 26px 70px rgba(2,6,23,0.14);
+}
+
+.poster-wrapper.in-view {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity 0.7s cubic-bezier(.2,1,.22,1), transform 0.7s cubic-bezier(.2,1,.22,1);
+}
+
+
+
+
+/* ============================= */
+/* CARD BODY */
+/* ============================= */
+
+.poster {
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
+    border: 1px solid rgba(15,23,42,0.06);
+    box-shadow: 0 18px 50px rgba(2,6,23,0.10), inset 0 1px 0 rgba(255,255,255,0.6);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    transition: transform 0.45s cubic-bezier(.2,1,.22,1), box-shadow 0.45s;
+}
+
+/* Card 2: blush + pink */
+.poster-wrapper:nth-child(2) .poster {
+    background: rgba(255, 245, 245, 0.9);
+    border-color: #fca5a5;
+    backdrop-filter: blur(10px);
+}
+
+/* Card 3: mint + teal */
+.poster-wrapper:nth-child(3) .poster {
+    background: rgba(240, 253, 250, 0.9);
+    border-color: #5eead4;
+    backdrop-filter: blur(10px);
+}
+
+/* Card 4: cream + yellow (cycle back) */
+.poster-wrapper:nth-child(4) .poster {
+    background: #fffcf0;
+    border-color: #facc15;
+}
+
+/* Card 5: blush + pink */
+.poster-wrapper:nth-child(5) .poster {
+    background: rgba(255, 245, 245, 0.9);
+    border-color: #fca5a5;
+    backdrop-filter: blur(10px);
+}
+
+/* Placeholder card style */
+.card-placeholder {
+    background: #fafafa !important;
+    border: 1.5px dashed rgba(0, 0, 0, 0.1) !important;
+    box-shadow: none !important;
+}
+
+.card-label {
+    font-size: 18px;
+    font-weight: 700;
+    color: #94a3b8;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Canvas container */
+.canvas-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================= */
+/* IMAGE POP */
+/* ============================= */
+
+.pop-image,
+.fast-pop {
+    width: 240px;
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    transform: translate(-50%, 200px) scale(0);
+    opacity: 0;
+    visibility: hidden;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 25px 40px rgba(0, 0, 0, 0.6));
+}
+
+.pop-image {
+    transition:
+        transform 1.6s cubic-bezier(.19, 1, .22, 1),
+        opacity 0.8s ease;
+}
+
+.fast-pop {
+    transition:
+        transform 1.3s cubic-bezier(.16, 1, .3, 1),
+        opacity 0.6s ease;
+}
+
+.poster-wrapper:hover .pop-image {
+    transform: translate(-50%, -120px) scale(1.2);
+    opacity: 1;
+    visibility: visible;
+}
+
+.poster-wrapper:hover .fast-pop {
+    transform: translate(-50%, -130px) scale(1.25);
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width:1024px) {
+    .cards-container { max-width: calc(var(--card-w) * 2 + var(--card-gap)); }
+    .poster-wrapper { height: 400px; }
+
+    .pop-image,
+    .fast-pop {
+        width: 200px;
+    }
+}
+
+@media (max-width:768px) {
+
+    .cards-container {
+        flex-direction: column;
+        gap: 28px;
+        padding: 28px;
+        max-width: none;
+    }
+
+    .poster-wrapper { height: 380px; }
+
+    .pop-image,
+    .fast-pop {
+        width: 180px;
+    }
+}
+
+.poster img {
+    max-width: 86%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(2,6,23,0.12);
+    transition: transform 0.6s cubic-bezier(.2,1,.22,1), opacity 0.4s;
+}
+
+.poster .canvas-container { border-radius: 12px; overflow: hidden; width: 92%; height: 92%; }
+
+/* Creative accents */
+.poster {
+    --mx: 0px; /* mouse X offset */
+    --my: 0px; /* mouse Y offset */
+}
+
+.poster::after {
+    /* soft diagonal accent */
+    content: '';
+    position: absolute;
+    right: -30%;
+    top: -40%;
+    width: 160%;
+    height: 160%;
+    background: linear-gradient(135deg, rgba(34,197,94,0.06), rgba(6,182,212,0.04));
+    transform: rotate(12deg);
+    pointer-events: none;
+    filter: blur(18px);
+    mix-blend-mode: normal;
+    z-index: 0;
+}
+
+.poster .poster-layer {
+    position: relative;
+    z-index: 2;
+    transform: translate3d(calc(var(--mx) * 1px), calc(var(--my) * 1px), 0) translateZ(0);
+    transition: transform 0.25s ease-out;
+}
+
+.card-ribbon {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+    background: linear-gradient(90deg,#22c55e,#06b6d4);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 12px;
+    z-index: 6;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.12);
+}
+
+.poster .card-meta {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 6;
+    color: #0f172a;
+    text-shadow: none;
+}
+
+.poster .card-meta .meta-title {
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.poster .card-meta .meta-sub {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* subtle moving light on hover */
+.poster::before{
+    content: '';
+    position: absolute;
+    left: -40%;
+    top: -40%;
+    width: 30%;
+    height: 120%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.18), rgba(255,255,255,0));
+    transform: skewX(-18deg) translateX(-110%);
+    transition: transform 0.9s ease-out, opacity 0.6s;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.poster-wrapper.in-view:hover .poster::before{ transform: skewX(-18deg) translateX(120%); opacity: 0.9; }
+
+/* make inner canvas/image respond separately for layered parallax */
+.poster .poster-layer img,
+.poster .poster-layer .canvas-container{ transform: translate3d(calc(var(--mx) * 0.6px), calc(var(--my) * 0.6px), 0) scale(1); transition: transform 0.35s cubic-bezier(.2,1,.22,1); }
+
+
+/* ============================= */
+/* SERVICE CARDS — Creative list */
+/* ============================= */
+
+.service-card-tabs {
+    padding: 22px 20px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border: 1px solid rgba(255,255,255,0.03);
+}
+
+.card-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    list-style: none;
+    padding: 0;
+    margin-top: 16px;
+}
+
+.card-list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    background: linear-gradient(135deg, rgba(45,212,191,0.08), rgba(34,197,94,0.03));
+    color: inherit;
+    text-decoration: none;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 8px 20px rgba(2,6,23,0.35);
+    transition: transform 0.36s cubic-bezier(.2,1,.22,1), box-shadow 0.36s, filter 0.36s;
+    transform: rotate(var(--r, 0deg));
+    will-change: transform;
+}
+
+.card-list a::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #2dd4bf, #22c55e);
+    box-shadow: 0 2px 6px rgba(34,197,94,0.25);
+    display: inline-block;
+}
+
+.card-list a:nth-child(odd) { --r: -3deg; }
+.card-list a:nth-child(even) { --r: 2deg; }
+
+.card-list a:hover {
+    transform: translateY(-8px) rotate(0deg) scale(1.02);
+    box-shadow: 0 16px 36px rgba(2,6,23,0.46);
+    filter: saturate(1.08);
+}
+
+@media (max-width: 768px) {
+    .card-list { justify-content: center; }
+    .card-list a { padding: 8px 10px; }
+}
+
