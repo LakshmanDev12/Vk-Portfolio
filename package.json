@@ -1,0 +1,31 @@
+{
+  "name": "vk-portfolio",
+  "version": "1.0.0",
+  "description": "Vk's Portfolio - Showcasing real-time applications, AR experiences, and web development projects",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo \"Static HTML site - no build required\"",
+    "test": "echo \"No tests specified\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LakshmanDev12/Vk-Portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "web-development",
+    "ar",
+    "android",
+    "vercel-analytics"
+  ],
+  "author": "Lakshmandev Vk",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/LakshmanDev12/Vk-Portfolio/issues"
+  },
+  "homepage": "https://github.com/LakshmanDev12/Vk-Portfolio#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
