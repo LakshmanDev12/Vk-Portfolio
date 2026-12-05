@@ -1,0 +1,14 @@
+{
+  "name": "vk-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website with Vercel Web Analytics",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Static HTML site - no build step required'",
+    "lint": "echo 'No linter configured for static HTML'"
+  },
+  "keywords": ["portfolio", "web", "analytics"],
+  "author": "Vk",
+  "license": "MIT"
+}
